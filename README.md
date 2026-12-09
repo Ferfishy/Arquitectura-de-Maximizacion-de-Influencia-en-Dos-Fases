@@ -1,14 +1,12 @@
 # Maximización de Influencia en Redes Sociales con Restricciones Dinámicas: Arquitectura de Dos Fases
 
-Repositorio oficial del **Proyecto de Título** para optar al título profesional de **Ingeniero en Informática** — Escuela de Ingeniería Informática, **Pontificia Universidad Católica de Valparaíso (PUCV)** (Diciembre 2026).
+Repositorio de **Proyecto de Título** - Escuela de Ingeniería Informática, **Pontificia Universidad Católica de Valparaíso (PUCV)** (Diciembre 2026).
 
 - **Autor:** Fernando Ariel Figueroa Olivares
 - **Profesor Guía:** Sr. Ignacio Araya Z.
 - **Profesor Correferente:** Sr. Marcelo Becerra R.
 
 Este software implementa una arquitectura híbrida (**Redes Neuronales de Grafos + Optimización Dinámica Vectorizada**) para resolver el problema de **Maximización de Influencia Sostenida** bajo restricciones operativas de presupuesto ($B$) y horizonte temporal ($D$) sobre redes complejas de gran escala.
-
-![Arquitectura de Dos Fases](results/figures/arquitectura_dos_fases.png)
 
 ---
 
