@@ -1,0 +1,58 @@
+========================================================================================
+  EXPERIMENTOS ADICIONALES — PARTE 2: EXCLUSIÓN c(u)>1 Y BASELINE MC=10 vs MC=50
+========================================================================================
+
+=== A. BASELINE SIN FILTRO (MC=10 vs MC=50) vs c(u)>1 vs GNN-STRICT (3 SEMILLAS, |V|=500) ===
+[graph_utils] Cargando grafo desde 'datasets/facebook_combined.txt'...
+[graph_utils] Nodos: 4,039  Aristas: 176,468
+[graph_utils] Costo mínimo: 1  Costo máximo: 13  Costo promedio: 1.41
+
+[Facebook SNAP | Subgrafo conexo |V|=500, |E|=39,978, c(u)>1=466]
+  Baseline Sin Filtro (MC=10)          | IS(S)= 331.53 ±  6.75 (± 7.63) | Costo= 9.0/50 | %Sem c=1:  87.5% | Evals=  3980 | Tiempo=  26.0± 0.3s
+  Baseline Sin Filtro (MC=50)          | IS(S)= 332.84 ± 11.01 (±12.46) | Costo=10.0/50 | %Sem c=1:  75.0% | Evals=  3980 | Tiempo= 130.7± 0.8s
+  Filtro Exclusión c(u)>1 (MC=10)      | IS(S)= 344.84 ±  3.96 (± 4.48) | Costo=16.0/50 | %Sem c=1:   0.0% | Evals=  3708 | Tiempo=  24.7± 0.8s
+  Dos-Fases GNN-Strict (k'=20, MC=10)  | IS(S)= 340.18 ±  1.26 (± 1.42) | Costo=16.3/50 | %Sem c=1:  20.8% | Evals=   140 | Tiempo=   1.2± 0.1s
+[graph_utils] Cargando grafo desde 'datasets/Wiki-Vote.txt'...
+[graph_utils] Nodos: 7,115  Aristas: 201,524
+[graph_utils] Costo mínimo: 1  Costo máximo: 13  Costo promedio: 1.28
+
+[Wiki-Vote SNAP | Subgrafo conexo |V|=500, |E|=36,822, c(u)>1=500]
+  Baseline Sin Filtro (MC=10)          | IS(S)= 352.94 ±  2.85 (± 3.22) | Costo=16.0/50 | %Sem c=1:   0.0% | Evals=  3980 | Tiempo=  26.0± 0.2s
+  Baseline Sin Filtro (MC=50)          | IS(S)= 353.43 ±  0.26 (± 0.29) | Costo=16.3/50 | %Sem c=1:   0.0% | Evals=  3980 | Tiempo= 103.4±25.4s
+  Filtro Exclusión c(u)>1 (MC=10)      | IS(S)= 352.94 ±  2.85 (± 3.22) | Costo=16.0/50 | %Sem c=1:   0.0% | Evals=  3980 | Tiempo=  18.0± 4.1s
+  Dos-Fases GNN-Strict (k'=20, MC=10)  | IS(S)= 363.77 ±  1.02 (± 1.16) | Costo=27.0/50 | %Sem c=1:   0.0% | Evals=   140 | Tiempo=   0.9± 0.0s
+[graph_utils] Cargando grafo desde 'datasets/twitch/FR/musae_FR_edges.csv'...
+[graph_utils] Nodos: 6,549  Aristas: 225,332
+[graph_utils] Costo mínimo: 1  Costo máximo: 13  Costo promedio: 1.10
+
+[Twitch Francia | Subgrafo conexo |V|=500, |E|=23,384, c(u)>1=225]
+  Baseline Sin Filtro (MC=10)          | IS(S)= 305.22 ±  1.62 (± 1.83) | Costo= 8.0/50 | %Sem c=1: 100.0% | Evals=  3980 | Tiempo=  15.6± 2.5s
+  Baseline Sin Filtro (MC=50)          | IS(S)= 305.04 ±  2.84 (± 3.21) | Costo= 8.0/50 | %Sem c=1: 100.0% | Evals=  3980 | Tiempo=  77.0± 3.0s
+  Filtro Exclusión c(u)>1 (MC=10)      | IS(S)= 311.96 ±  1.57 (± 1.77) | Costo=16.0/50 | %Sem c=1:   0.0% | Evals=  1780 | Tiempo=   8.0± 2.0s
+  Dos-Fases GNN-Strict (k'=20, MC=10)  | IS(S)= 315.80 ±  3.39 (± 3.83) | Costo=13.3/50 | %Sem c=1:  58.3% | Evals=   140 | Tiempo=   0.8± 0.0s
+
+
+=== B. FILTRO SIMPLE: EXCLUSIÓN DE NODOS COSTO 1 (c(u) > 1) EN REDES COMPLETAS ===
+[graph_utils] Cargando grafo desde 'datasets/twitch/FR/musae_FR_edges.csv'...
+[graph_utils] Nodos: 6,549  Aristas: 225,332
+[graph_utils] Costo mínimo: 1  Costo máximo: 13  Costo promedio: 1.10
+
+[Twitch Francia] |V|=6,549 | Candidatos c(u)>1: 437 (6.7%)
+  [Seed   42] IS(S)=3012.88 | Costo=16.0/50 | Semillas=8 | Evals= 3476 | Tiempo= 119.2s
+  [Seed  100] IS(S)=3039.67 | Costo=16.0/50 | Semillas=8 | Evals= 3476 | Tiempo= 122.3s
+  [Seed 2024] IS(S)=2998.12 | Costo=16.0/50 | Semillas=8 | Evals= 3476 | Tiempo= 114.2s
+  >> RESUMEN c(u)>1 (Twitch Francia, n=3): IS(S)=3016.89 ± 21.06 | Costo=16.0±0.0 | Evals=3476 | Tiempo=118.6±4.1s
+[graph_utils] Cargando grafo desde 'datasets/facebook_combined.txt'...
+[graph_utils] Nodos: 4,039  Aristas: 176,468
+[graph_utils] Costo mínimo: 1  Costo máximo: 13  Costo promedio: 1.41
+
+[Facebook SNAP] |V|=4,039 | Candidatos c(u)>1: 1,314 (32.5%)
+  [Seed   42] IS(S)=1492.84 | Costo=16.0/50 | Semillas=8 | Evals=10492 | Tiempo= 218.9s
+  >> RESUMEN c(u)>1 (Facebook SNAP, n=1): IS(S)=1492.84 ± 0.00 | Costo=16.0±0.0 | Evals=10492 | Tiempo=218.9±0.0s
+[graph_utils] Cargando grafo desde 'datasets/Wiki-Vote.txt'...
+[graph_utils] Nodos: 7,115  Aristas: 201,524
+[graph_utils] Costo mínimo: 1  Costo máximo: 13  Costo promedio: 1.28
+
+[Wiki-Vote SNAP] |V|=7,115 | Candidatos c(u)>1: 1,433 (20.1%)
+  [Seed   42] IS(S)=2295.62 | Costo=16.0/50 | Semillas=8 | Evals=11444 | Tiempo= 382.7s
+  >> RESUMEN c(u)>1 (Wiki-Vote SNAP, n=1): IS(S)=2295.62 ± 0.00 | Costo=16.0±0.0 | Evals=11444 | Tiempo=382.7±0.0s

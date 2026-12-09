@@ -1,3 +1,4 @@
+import time
 import numpy as np
 import networkx as nx
 
@@ -125,9 +126,13 @@ def phase2_sis_dynamic(G,
                        beta: float = 0.02,
                        delta: float = 0.10,
                        mc_simulations: int = 10,
-                       verbose: bool = True) -> tuple:
+                       verbose: bool = True,
+                       max_wall_time: float = None,
+                       return_meta: bool = False) -> tuple:
     """
     Fase 2: Selección Dinámica (SIS) HIPER-OPTIMIZADA (Vectorizada).
+    Soporta límite de tiempo real (max_wall_time en segundos) y extrapolación
+    del tiempo y evaluaciones totales si se corta anticipadamente.
     """
     if verbose:
         print(f"\n{'='*55}")
@@ -135,6 +140,8 @@ def phase2_sis_dynamic(G,
         print(f"  Candidatos: {len(candidates):,}  |  "
               f"Presupuesto B={total_budget}  |  Deadline D={time_limit}")
         print(f"  β={beta}  |  δ={delta}  |  MC={mc_simulations}")
+        if max_wall_time is not None:
+            print(f"  Límite de tiempo (Timeout): {max_wall_time:.0f}s")
         print(f"{'='*55}")
 
     nodos_lista = list(G.nodes())
@@ -149,6 +156,12 @@ def phase2_sis_dynamic(G,
     X_current = np.zeros(N, dtype=np.int8)
     selected_seeds = []
     sis_evals = 0
+
+    t_start = time.perf_counter()
+    timed_out = False
+    pasos_simulados_completados = 0
+    # En D rondas, la suma total de pasos simulados por nodo es D + (D-1) + ... + 1 = D*(D+1)/2
+    total_pasos_esperados = len(candidates) * (time_limit * (time_limit + 1) / 2.0)
 
     for t in range(time_limit):
         if verbose:
@@ -172,10 +185,14 @@ def phase2_sis_dynamic(G,
 
         mejor_nodo = None
         mejor_ratio = -np.inf
+        tiempo_restante = time_limit - t
 
         for u in candidatos_asequibles:
+            if max_wall_time is not None and (time.perf_counter() - t_start) > max_wall_time:
+                timed_out = True
+                break
+
             costo = G.nodes[u]['cost']
-            tiempo_restante = time_limit - t
 
             ganancia = estimate_dynamic_marginal_gain_vectorized(
                 node_to_idx[u], X_current, A_T, tiempo_restante,
@@ -183,11 +200,24 @@ def phase2_sis_dynamic(G,
                 beta=beta, delta=delta
             )
             sis_evals += 1
+            pasos_simulados_completados += tiempo_restante
 
             ratio = ganancia / costo
             if ratio > mejor_ratio:
                 mejor_ratio = ratio
                 mejor_nodo = u
+
+        if timed_out:
+            if verbose:
+                elapsed = time.perf_counter() - t_start
+                progreso = min(0.999, pasos_simulados_completados / max(1.0, total_pasos_esperados))
+                est_total_time = elapsed / max(0.001, progreso)
+                est_total_evals = int(sum(max(0, len(candidates) - r) for r in range(time_limit)))
+                print(f"\n  [⏱️ TIMEOUT ALCANZADO] Se superó el límite de {max_wall_time:.0f}s "
+                      f"(transcurrido: {elapsed:.1f}s, progreso carga: {progreso*100:.1f}%).")
+                print(f"  [📊 ESTIMACIÓN COMPLETA] Tiempo total estimado: ~{est_total_time:.1f}s "
+                      f"({est_total_time/60:.1f} min) | Evaluaciones SIS totales: ~{est_total_evals:,}")
+            break
 
         if mejor_nodo is not None and mejor_ratio > 0:
             costo_nodo = G.nodes[mejor_nodo]['cost']
@@ -211,14 +241,33 @@ def phase2_sis_dynamic(G,
                 print("  Ningún candidato ofreció ratio > 0. Deteniendo.")
             break
 
+    elapsed_total = time.perf_counter() - t_start
+    if timed_out:
+        progreso = min(0.999, pasos_simulados_completados / max(1.0, total_pasos_esperados))
+        est_total_time = elapsed_total / max(0.001, progreso)
+        est_total_evals = int(sum(max(0, len(candidates) - r) for r in range(time_limit)))
+    else:
+        est_total_time = elapsed_total
+        est_total_evals = sis_evals
+
     if verbose:
-        print(f"\n[Fase 2] Completada.")
-        print(f"  Semillas seleccionadas ({len(selected_seeds)}): {selected_seeds}")
+        print(f"\n[Fase 2] {'Detenida por Timeout (con estimación)' if timed_out else 'Completada'}.")
+        print(f"  Semillas seleccionadas hasta ahora ({len(selected_seeds)}): {selected_seeds}")
         costo_total = sum(G.nodes[u]['cost'] for u in selected_seeds)
         print(f"  Costo total: {costo_total:.1f} / {total_budget}")
-        print(f"  Evaluaciones SIS: {sis_evals}")
+        print(f"  Evaluaciones SIS ejecutadas: {sis_evals:,}" +
+              (f" (Estimadas completas: {est_total_evals:,})" if timed_out else ""))
 
     assert len(selected_seeds) == len(set(selected_seeds)), "ERROR C1: duplicados."
+    if return_meta:
+        meta = {
+            'timed_out': timed_out,
+            'elapsed_time': elapsed_total,
+            'estimated_total_time': est_total_time,
+            'estimated_total_evals': est_total_evals,
+            'actual_evals': sis_evals,
+        }
+        return selected_seeds, sis_evals, meta
     return selected_seeds, sis_evals
 
 if __name__ == '__main__':

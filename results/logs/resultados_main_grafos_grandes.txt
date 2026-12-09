@@ -1,0 +1,440 @@
+
+######################################################################
+  EJECUTANDO main.py SOBRE: datasets/deezer_europe_edges.csv
+######################################################################
+
+============================================================
+  MAXIMIZACIÓN DE INFLUENCIA EN DOS FASES
+  Proyecto de Título
+  Parámetros: B=50, D=8, β=0.02, δ=0.1, T=20, seed=42
+============================================================
+[graph_utils] Cargando grafo desde 'datasets/deezer_europe_edges.csv'...
+[graph_utils] Nodos: 28,281  Aristas: 185,504
+[graph_utils] Costo mínimo: 1  Costo máximo: 13  Costo promedio: 1.35
+
+  Grafo: 28,281 nodos, 185,504 aristas
+
+=======================================================
+FASE 1: Filtrado Rápido con GNN (Inferencia)
+  Nodos en G: 28,281  |  k' objetivo: 20
+=======================================================
+  [GNN] Calculando centralidad PageRank...
+  [GNN] Construyendo matriz de características y normalizando...
+  [GNN] Pesos exitosamente cargados desde 'modelo_gnn.pth'
+  [GNN] Realizando inferencia sobre TODOS los nodos...
+
+[Fase 1 GNN] Inferencia completada. Top 20 seleccionados:
+   1. Nodo ID: 867   | Predicción de Spread: 326.9661
+   2. Nodo ID: 396   | Predicción de Spread: 317.5233
+   3. Nodo ID: 1878  | Predicción de Spread: 285.2130
+   4. Nodo ID: 5989  | Predicción de Spread: 220.3261
+   5. Nodo ID: 24069 | Predicción de Spread: 213.9541
+   6. Nodo ID: 17963 | Predicción de Spread: 213.8135
+   7. Nodo ID: 23932 | Predicción de Spread: 213.6420
+   8. Nodo ID: 11080 | Predicción de Spread: 210.8721
+   9. Nodo ID: 5832  | Predicción de Spread: 210.6486
+  10. Nodo ID: 1925  | Predicción de Spread: 201.5507
+  11. Nodo ID: 24904 | Predicción de Spread: 201.4489
+  12. Nodo ID: 22581 | Predicción de Spread: 193.9423
+  13. Nodo ID: 7205  | Predicción de Spread: 191.4503
+  14. Nodo ID: 4581  | Predicción de Spread: 179.7743
+  15. Nodo ID: 20162 | Predicción de Spread: 175.8294
+  ... (y 5 nodos más)
+
+  [Fase 1] 20 candidatos extraídos en 1.7s
+
+=======================================================
+FASE 2: Selección Dinámica (SIS) [VECTORIZADO]
+  Candidatos: 20  |  Presupuesto B=50  |  Deadline D=8
+  β=0.02  |  δ=0.1  |  MC=10
+=======================================================
+
+  [t=0] Presupuesto restante: 50.0  |  Semillas: 0
+  Evaluando 20 candidatos...
+  → Seleccionado: nodo 10935  (costo=7, ratio=27.4571)
+  Nodos activos tras paso SIS: 4
+
+  [t=1] Presupuesto restante: 43.0  |  Semillas: 1
+  Evaluando 19 candidatos...
+  → Seleccionado: nodo 5989  (costo=9, ratio=19.0667)
+  Nodos activos tras paso SIS: 9
+
+  [t=2] Presupuesto restante: 34.0  |  Semillas: 2
+  Evaluando 18 candidatos...
+  → Seleccionado: nodo 4581  (costo=7, ratio=10.7571)
+  Nodos activos tras paso SIS: 19
+
+  [t=3] Presupuesto restante: 27.0  |  Semillas: 3
+  Evaluando 17 candidatos...
+  → Seleccionado: nodo 1925  (costo=7, ratio=9.3000)
+  Nodos activos tras paso SIS: 26
+
+  [t=4] Presupuesto restante: 20.0  |  Semillas: 4
+  Evaluando 16 candidatos...
+  → Seleccionado: nodo 1  (costo=6, ratio=5.0833)
+  Nodos activos tras paso SIS: 38
+
+  [t=5] Presupuesto restante: 14.0  |  Semillas: 5
+  Evaluando 15 candidatos...
+  → Seleccionado: nodo 5832  (costo=6, ratio=5.6667)
+  Nodos activos tras paso SIS: 59
+
+  [t=6] Presupuesto restante: 8.0  |  Semillas: 6
+  Evaluando 9 candidatos...
+  → Seleccionado: nodo 23932  (costo=7, ratio=1.4143)
+  Nodos activos tras paso SIS: 85
+
+  [t=7] Presupuesto restante: 1.0  |  Semillas: 7
+  Sin candidatos asequibles o presupuesto agotado.
+
+[Fase 2] Completada.
+  Semillas seleccionadas hasta ahora (7): [10935, 5989, 4581, 1925, 1, 5832, 23932]
+  Costo total: 49.0 / 50
+  Evaluaciones SIS ejecutadas: 121
+
+  Calculando influencia sostenida IS(S) (T=20, MC=30)...
+
+============================================================
+  RESULTADOS FINALES
+============================================================
+  Semillas seleccionadas (7): [10935, 5989, 4581, 1925, 1, 5832, 23932]
+  Costo total invertido : 49.0 / 50
+  Influencia sostenida  : IS(S) = 454.40 nodos activos
+  Evaluaciones SIS      : 121
+  Tiempo Fase 1         : 1.7s
+  Tiempo Fase 2         : 14.8s
+  Tiempo TOTAL          : 16.5s
+
+  [✓] Invariante C1: semillas únicas (7 distintas)
+============================================================
+
+######################################################################
+  EJECUTANDO main.py SOBRE: datasets/Email-Enron.txt
+######################################################################
+
+============================================================
+  MAXIMIZACIÓN DE INFLUENCIA EN DOS FASES
+  Proyecto de Título
+  Parámetros: B=50, D=8, β=0.02, δ=0.1, T=20, seed=42
+============================================================
+[graph_utils] Cargando grafo desde 'datasets/Email-Enron.txt'...
+[graph_utils] Nodos: 36,692  Aristas: 367,662
+[graph_utils] Costo mínimo: 1  Costo máximo: 13  Costo promedio: 1.04
+
+  Grafo: 36,692 nodos, 367,662 aristas
+
+=======================================================
+FASE 1: Filtrado Rápido con GNN (Inferencia)
+  Nodos en G: 36,692  |  k' objetivo: 20
+=======================================================
+  [GNN] Calculando centralidad PageRank...
+  [GNN] Construyendo matriz de características y normalizando...
+  [GNN] Pesos exitosamente cargados desde 'modelo_gnn.pth'
+  [GNN] Realizando inferencia sobre TODOS los nodos...
+
+[Fase 1 GNN] Inferencia completada. Top 20 seleccionados:
+   1. Nodo ID: 5038  | Predicción de Spread: 1460.6826
+   2. Nodo ID: 588   | Predicción de Spread: 1051.6090
+   3. Nodo ID: 566   | Predicción de Spread: 974.0814
+   4. Nodo ID: 273   | Predicción de Spread: 871.3750
+   5. Nodo ID: 458   | Predicción de Spread: 752.2376
+   6. Nodo ID: 1028  | Predicción de Spread: 741.7211
+   7. Nodo ID: 370   | Predicción de Spread: 733.9963
+   8. Nodo ID: 140   | Predicción de Spread: 729.6055
+   9. Nodo ID: 893   | Predicción de Spread: 706.8430
+  10. Nodo ID: 195   | Predicción de Spread: 637.9241
+  11. Nodo ID: 136   | Predicción de Spread: 612.8256
+  12. Nodo ID: 1139  | Predicción de Spread: 593.6205
+  13. Nodo ID: 76    | Predicción de Spread: 522.2264
+  14. Nodo ID: 823   | Predicción de Spread: 491.9222
+  15. Nodo ID: 95    | Predicción de Spread: 467.2209
+  ... (y 5 nodos más)
+
+  [Fase 1] 20 candidatos extraídos en 2.1s
+
+=======================================================
+FASE 2: Selección Dinámica (SIS) [VECTORIZADO]
+  Candidatos: 20  |  Presupuesto B=50  |  Deadline D=8
+  β=0.02  |  δ=0.1  |  MC=10
+=======================================================
+
+  [t=0] Presupuesto restante: 50.0  |  Semillas: 0
+  Evaluando 20 candidatos...
+  → Seleccionado: nodo 155  (costo=5, ratio=1900.9800)
+  Nodos activos tras paso SIS: 12
+
+  [t=1] Presupuesto restante: 45.0  |  Semillas: 1
+  Evaluando 19 candidatos...
+  → Seleccionado: nodo 292  (costo=8, ratio=169.1875)
+  Nodos activos tras paso SIS: 75
+
+  [t=2] Presupuesto restante: 37.0  |  Semillas: 2
+  Evaluando 18 candidatos...
+  → Seleccionado: nodo 478  (costo=6, ratio=86.8000)
+  Nodos activos tras paso SIS: 227
+
+  [t=3] Presupuesto restante: 31.0  |  Semillas: 3
+  Evaluando 17 candidatos...
+  → Seleccionado: nodo 588  (costo=8, ratio=44.4250)
+  Nodos activos tras paso SIS: 665
+
+  [t=4] Presupuesto restante: 23.0  |  Semillas: 4
+  Evaluando 16 candidatos...
+  → Seleccionado: nodo 893  (costo=6, ratio=33.3000)
+  Nodos activos tras paso SIS: 1568
+
+  [t=5] Presupuesto restante: 17.0  |  Semillas: 5
+  Evaluando 15 candidatos...
+  → Seleccionado: nodo 136  (costo=10, ratio=8.1900)
+  Nodos activos tras paso SIS: 2693
+
+  [t=6] Presupuesto restante: 7.0  |  Semillas: 6
+  Evaluando 2 candidatos...
+  → Seleccionado: nodo 734  (costo=7, ratio=1.8000)
+  Nodos activos tras paso SIS: 3793
+
+  [t=7] Presupuesto restante: 0.0  |  Semillas: 7
+  Sin candidatos asequibles o presupuesto agotado.
+
+[Fase 2] Completada.
+  Semillas seleccionadas hasta ahora (7): [155, 292, 478, 588, 893, 136, 734]
+  Costo total: 50.0 / 50
+  Evaluaciones SIS ejecutadas: 114
+
+  Calculando influencia sostenida IS(S) (T=20, MC=30)...
+
+============================================================
+  RESULTADOS FINALES
+============================================================
+  Semillas seleccionadas (7): [155, 292, 478, 588, 893, 136, 734]
+  Costo total invertido : 50.0 / 50
+  Influencia sostenida  : IS(S) = 6025.08 nodos activos
+  Evaluaciones SIS      : 114
+  Tiempo Fase 1         : 2.1s
+  Tiempo Fase 2         : 22.3s
+  Tiempo TOTAL          : 24.4s
+
+  [✓] Invariante C1: semillas únicas (7 distintas)
+============================================================
+
+######################################################################
+  EJECUTANDO main.py SOBRE: datasets/soc-Epinions1.txt
+######################################################################
+
+============================================================
+  MAXIMIZACIÓN DE INFLUENCIA EN DOS FASES
+  Proyecto de Título
+  Parámetros: B=50, D=8, β=0.02, δ=0.1, T=20, seed=42
+============================================================
+[graph_utils] Cargando grafo desde 'datasets/soc-Epinions1.txt'...
+[graph_utils] Nodos: 75,879  Aristas: 811,480
+[graph_utils] Costo mínimo: 1  Costo máximo: 13  Costo promedio: 1.02
+
+  Grafo: 75,879 nodos, 811,480 aristas
+
+=======================================================
+FASE 1: Filtrado Rápido con GNN (Inferencia)
+  Nodos en G: 75,879  |  k' objetivo: 20
+=======================================================
+  [GNN] Calculando centralidad PageRank...
+  [GNN] Construyendo matriz de características y normalizando...
+  [GNN] Pesos exitosamente cargados desde 'modelo_gnn.pth'
+  [GNN] Realizando inferencia sobre TODOS los nodos...
+
+[Fase 1 GNN] Inferencia completada. Top 20 seleccionados:
+   1. Nodo ID: 18    | Predicción de Spread: 1913.5857
+   2. Nodo ID: 763   | Predicción de Spread: 1840.2899
+   3. Nodo ID: 634   | Predicción de Spread: 1646.7864
+   4. Nodo ID: 645   | Predicción de Spread: 1426.8903
+   5. Nodo ID: 71399 | Predicción de Spread: 1406.9208
+   6. Nodo ID: 143   | Predicción de Spread: 1069.6588
+   7. Nodo ID: 737   | Predicción de Spread: 1030.9922
+   8. Nodo ID: 44    | Predicción de Spread: 939.6415
+   9. Nodo ID: 4415  | Predicción de Spread: 910.8697
+  10. Nodo ID: 136   | Predicción de Spread: 905.0899
+  11. Nodo ID: 790   | Predicción de Spread: 883.1617
+  12. Nodo ID: 1753  | Predicción de Spread: 848.3262
+  13. Nodo ID: 5232  | Predicción de Spread: 810.4860
+  14. Nodo ID: 118   | Predicción de Spread: 806.5878
+  15. Nodo ID: 1719  | Predicción de Spread: 790.1852
+  ... (y 5 nodos más)
+
+  [Fase 1] 20 candidatos extraídos en 4.5s
+
+=======================================================
+FASE 2: Selección Dinámica (SIS) [VECTORIZADO]
+  Candidatos: 20  |  Presupuesto B=50  |  Deadline D=8
+  β=0.02  |  δ=0.1  |  MC=10
+=======================================================
+
+  [t=0] Presupuesto restante: 50.0  |  Semillas: 0
+  Evaluando 20 candidatos...
+  → Seleccionado: nodo 77  (costo=4, ratio=7195.7750)
+  Nodos activos tras paso SIS: 20
+
+  [t=1] Presupuesto restante: 46.0  |  Semillas: 1
+  Evaluando 19 candidatos...
+  → Seleccionado: nodo 1621  (costo=4, ratio=521.1750)
+  Nodos activos tras paso SIS: 100
+
+  [t=2] Presupuesto restante: 42.0  |  Semillas: 2
+  Evaluando 18 candidatos...
+  → Seleccionado: nodo 1179  (costo=6, ratio=111.8000)
+  Nodos activos tras paso SIS: 532
+
+  [t=3] Presupuesto restante: 36.0  |  Semillas: 3
+  Evaluando 17 candidatos...
+  → Seleccionado: nodo 44  (costo=6, ratio=67.7667)
+  Nodos activos tras paso SIS: 1671
+
+  [t=4] Presupuesto restante: 30.0  |  Semillas: 4
+  Evaluando 16 candidatos...
+  → Seleccionado: nodo 790  (costo=6, ratio=46.9333)
+  Nodos activos tras paso SIS: 3859
+
+  [t=5] Presupuesto restante: 24.0  |  Semillas: 5
+  Evaluando 15 candidatos...
+  → Seleccionado: nodo 737  (costo=6, ratio=24.5500)
+  Nodos activos tras paso SIS: 6200
+
+  [t=6] Presupuesto restante: 18.0  |  Semillas: 6
+  Evaluando 14 candidatos...
+  → Seleccionado: nodo 18  (costo=13, ratio=6.7923)
+  Nodos activos tras paso SIS: 8293
+
+  [t=7] Presupuesto restante: 5.0  |  Semillas: 7
+  Evaluando 8 candidatos...
+  → Seleccionado: nodo 637  (costo=4, ratio=7.7000)
+  Nodos activos tras paso SIS: 9964
+
+[Fase 2] Completada.
+  Semillas seleccionadas hasta ahora (8): [77, 1621, 1179, 44, 790, 737, 18, 637]
+  Costo total: 49.0 / 50
+  Evaluaciones SIS ejecutadas: 135
+
+  Calculando influencia sostenida IS(S) (T=20, MC=30)...
+
+============================================================
+  RESULTADOS FINALES
+============================================================
+  Semillas seleccionadas (8): [77, 1621, 1179, 44, 790, 737, 18, 637]
+  Costo total invertido : 49.0 / 50
+  Influencia sostenida  : IS(S) = 12219.20 nodos activos
+  Evaluaciones SIS      : 135
+  Tiempo Fase 1         : 4.5s
+  Tiempo Fase 2         : 54.7s
+  Tiempo TOTAL          : 59.2s
+
+  [✓] Invariante C1: semillas únicas (8 distintas)
+============================================================
+
+######################################################################
+  EJECUTANDO main.py SOBRE: datasets/Slashdot0811.txt
+######################################################################
+
+============================================================
+  MAXIMIZACIÓN DE INFLUENCIA EN DOS FASES
+  Proyecto de Título
+  Parámetros: B=50, D=8, β=0.02, δ=0.1, T=20, seed=42
+============================================================
+[graph_utils] Cargando grafo desde 'datasets/Slashdot0811.txt'...
+[graph_utils] Nodos: 77,360  Aristas: 1,015,667
+[graph_utils] Costo mínimo: 1  Costo máximo: 13  Costo promedio: 1.03
+
+  Grafo: 77,360 nodos, 1,015,667 aristas
+
+=======================================================
+FASE 1: Filtrado Rápido con GNN (Inferencia)
+  Nodos en G: 77,360  |  k' objetivo: 20
+=======================================================
+  [GNN] Calculando centralidad PageRank...
+  [GNN] Construyendo matriz de características y normalizando...
+  [GNN] Pesos exitosamente cargados desde 'modelo_gnn.pth'
+  [GNN] Realizando inferencia sobre TODOS los nodos...
+
+[Fase 1 GNN] Inferencia completada. Top 20 seleccionados:
+   1. Nodo ID: 2481  | Predicción de Spread: 945.4097
+   2. Nodo ID: 394   | Predicción de Spread: 882.4239
+   3. Nodo ID: 4675  | Predicción de Spread: 844.8386
+   4. Nodo ID: 377   | Predicción de Spread: 642.1186
+   5. Nodo ID: 34    | Predicción de Spread: 636.1962
+   6. Nodo ID: 225   | Predicción de Spread: 633.6148
+   7. Nodo ID: 4697  | Predicción de Spread: 481.6858
+   8. Nodo ID: 46    | Predicción de Spread: 404.7534
+   9. Nodo ID: 5398  | Predicción de Spread: 393.8587
+  10. Nodo ID: 3450  | Predicción de Spread: 389.3081
+  11. Nodo ID: 5050  | Predicción de Spread: 388.9732
+  12. Nodo ID: 8861  | Predicción de Spread: 378.8239
+  13. Nodo ID: 2470  | Predicción de Spread: 361.2729
+  14. Nodo ID: 3451  | Predicción de Spread: 344.6894
+  15. Nodo ID: 217   | Predicción de Spread: 328.2555
+  ... (y 5 nodos más)
+
+  [Fase 1] 20 candidatos extraídos en 5.0s
+
+=======================================================
+FASE 2: Selección Dinámica (SIS) [VECTORIZADO]
+  Candidatos: 20  |  Presupuesto B=50  |  Deadline D=8
+  β=0.02  |  δ=0.1  |  MC=10
+=======================================================
+
+  [t=0] Presupuesto restante: 50.0  |  Semillas: 0
+  Evaluando 20 candidatos...
+  → Seleccionado: nodo 381  (costo=4, ratio=7001.2000)
+  Nodos activos tras paso SIS: 18
+
+  [t=1] Presupuesto restante: 46.0  |  Semillas: 1
+  Evaluando 19 candidatos...
+  → Seleccionado: nodo 2470  (costo=5, ratio=534.1000)
+  Nodos activos tras paso SIS: 102
+
+  [t=2] Presupuesto restante: 41.0  |  Semillas: 2
+  Evaluando 18 candidatos...
+  → Seleccionado: nodo 2539  (costo=4, ratio=194.6250)
+  Nodos activos tras paso SIS: 345
+
+  [t=3] Presupuesto restante: 37.0  |  Semillas: 3
+  Evaluando 17 candidatos...
+  → Seleccionado: nodo 4697  (costo=7, ratio=62.6857)
+  Nodos activos tras paso SIS: 1226
+
+  [t=4] Presupuesto restante: 30.0  |  Semillas: 4
+  Evaluando 16 candidatos...
+  → Seleccionado: nodo 5245  (costo=5, ratio=39.9800)
+  Nodos activos tras paso SIS: 3168
+
+  [t=5] Presupuesto restante: 25.0  |  Semillas: 5
+  Evaluando 15 candidatos...
+  → Seleccionado: nodo 143  (costo=4, ratio=26.9500)
+  Nodos activos tras paso SIS: 6206
+
+  [t=6] Presupuesto restante: 21.0  |  Semillas: 6
+  Evaluando 14 candidatos...
+  → Seleccionado: nodo 5050  (costo=6, ratio=13.8500)
+  Nodos activos tras paso SIS: 9363
+
+  [t=7] Presupuesto restante: 15.0  |  Semillas: 7
+  Evaluando 13 candidatos...
+  → Seleccionado: nodo 5398  (costo=6, ratio=7.8667)
+  Nodos activos tras paso SIS: 12174
+
+[Fase 2] Completada.
+  Semillas seleccionadas hasta ahora (8): [381, 2470, 2539, 4697, 5245, 143, 5050, 5398]
+  Costo total: 41.0 / 50
+  Evaluaciones SIS ejecutadas: 140
+
+  Calculando influencia sostenida IS(S) (T=20, MC=30)...
+
+============================================================
+  RESULTADOS FINALES
+============================================================
+  Semillas seleccionadas (8): [381, 2470, 2539, 4697, 5245, 143, 5050, 5398]
+  Costo total invertido : 41.0 / 50
+  Influencia sostenida  : IS(S) = 15327.45 nodos activos
+  Evaluaciones SIS      : 140
+  Tiempo Fase 1         : 5.0s
+  Tiempo Fase 2         : 59.7s
+  Tiempo TOTAL          : 64.7s
+
+  [✓] Invariante C1: semillas únicas (8 distintas)
+============================================================

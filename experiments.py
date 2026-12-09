@@ -37,7 +37,7 @@ from phase2_sis import phase2_sis_dynamic, compute_sustained_influence
 # ─────────────────────────────────────────────────────────────────────────────
 
 SEED        = 42       # reproducibilidad global
-DATASET     = 'datasets/facebook_combined.txt'
+DATASET     = 'datasets/twitch/FR/musae_FR_edges.csv'
 
 # Fase 1
 K_PRIME     = 150      # candidatos seleccionados por la Fase 1 (≈3.7% de 4039)
@@ -55,8 +55,11 @@ T_HORIZONTE = 20       # ventana temporal
 MC_INFLUENCIA = 30     # MC para compute_sustained_influence
 
 # Experimento de escalabilidad
-TAMANIOS_ESCALA = [200, 500, 1000, 2000, 4039]
+TAMANIOS_ESCALA = [200, 500, 1000, 2000, 6549]
 K_PRIME_ESCALA  = 50   # candidatos para submuestras pequeñas
+
+# Sin límite de tiempo: el Baseline se ejecuta completo hasta terminar
+BASELINE_TIMEOUT = None
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -141,18 +144,14 @@ def run_baseline(G,
                  T: int = T_HORIZONTE,
                  mc_p2: int = MC_FASE2,
                  mc_inf: int = MC_INFLUENCIA,
+                 max_wall_time: float = BASELINE_TIMEOUT,
                  verbose: bool = True) -> dict:
     """
     Baseline: ejecuta la Fase 2 directamente sobre TODOS los nodos del grafo
     (sin filtro de Fase 1). Mide la misma influencia sostenida y evaluaciones.
 
-    Esta comparación permite cuantificar:
-      - La pérdida de calidad (si alguna) del filtro de Fase 1.
-      - El ahorro computacional de la Fase 1 en términos de evaluaciones SIS.
-
-    Returns
-    -------
-    dict con las mismas claves que run_two_phase.
+    Si supera max_wall_time (segundos), detiene la búsqueda anticipadamente y
+    calcula la estimación exacta del tiempo total y evaluaciones que habría tomado.
     """
     resultado = {}
 
@@ -161,23 +160,30 @@ def run_baseline(G,
         print(f"BASELINE: Selección dinámica sobre TODOS los nodos")
         print(f"  |V| = {G.number_of_nodes():,}  |  "
               f"B={B}  |  D={D}  |  β={beta}  |  δ={delta}")
+        if max_wall_time is not None:
+            print(f"  Timeout configurado: {max_wall_time:.0f}s (con extrapolación)")
         print(f"{'='*55}")
 
     todos_los_nodos = list(G.nodes())
 
     t0 = time.perf_counter()
-    semillas, sis_evals = phase2_sis_dynamic(
+    semillas, sis_evals, meta = phase2_sis_dynamic(
         G, todos_los_nodos,
         total_budget=B, time_limit=D,
         beta=beta, delta=delta,
         mc_simulations=mc_p2,
-        verbose=verbose
+        verbose=verbose,
+        max_wall_time=max_wall_time,
+        return_meta=True
     )
     t1 = time.perf_counter()
 
-    resultado['tiempo_fase1'] = 0.0   # sin Fase 1
-    resultado['tiempo_fase2'] = t1 - t0
-    resultado['tiempo_total'] = t1 - t0
+    resultado['tiempo_fase1']      = 0.0   # sin Fase 1
+    resultado['tiempo_fase2']      = meta['estimated_total_time']
+    resultado['tiempo_total']      = meta['estimated_total_time']
+    resultado['tiempo_real']       = t1 - t0
+    resultado['timed_out']         = meta['timed_out']
+    resultado['sis_evals_reales']  = sis_evals
 
     if verbose:
         print(f"\n[Baseline] Calculando influencia sostenida "
@@ -188,7 +194,7 @@ def run_baseline(G,
 
     resultado['semillas']    = semillas
     resultado['influencia']  = influencia
-    resultado['sis_evals']   = sis_evals
+    resultado['sis_evals']   = meta['estimated_total_evals']
     resultado['costo_total'] = sum(G.nodes[u]['cost'] for u in semillas)
 
     return resultado
@@ -252,6 +258,10 @@ def print_comparison_table(res_dos_fases: dict,
          res_baseline['tiempo_total'], fmt=".1f")
 
     print(separador)
+    if res_baseline.get('timed_out'):
+        print(f"  [!] Nota: Baseline alcanzó el límite de tiempo ({res_baseline['tiempo_real']:.1f}s).")
+        print(f"      Su tiempo total (~{res_baseline['tiempo_total']:.1f}s) y evaluaciones SIS ({res_baseline['sis_evals']:,})")
+        print(f"      fueron extrapolados matemáticamente a partir de las {res_baseline['sis_evals_reales']:,} evaluaciones completadas.")
     print(f"\n  Tiempo Fase 1 (dos-fases): {res_dos_fases['tiempo_fase1']:.1f}s")
     print(f"  Semillas dos-fases : {res_dos_fases['semillas']}")
     print(f"  Semillas baseline  : {res_baseline['semillas']}")

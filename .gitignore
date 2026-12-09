@@ -1,8 +1,28 @@
+# Entornos virtuales y cachés de Python
 venv/
 venv_dl/
-*.csv
+venv_linux/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Datasets crudos de grafos (descargar desde Stanford SNAP)
 datasets/*
 !datasets/.gitkeep
+
+# CSVs temporales en raíz (mantener ground truth en exps/ground_truth/)
+*.csv
+!exps/ground_truth/*.csv
+
+# Pesos intermedios (mantener los dos modelos oficiales entrenados)
 *.pth
 !modelo_gnn.pth
-__pycache__/
+!modelo_gnn_strict.pth
+
+# Documentos de oficina, backups y archivos de bloqueo
+*.docx
+*.pptx
+*.pdf
+.~lock.*
+.DS_Store
